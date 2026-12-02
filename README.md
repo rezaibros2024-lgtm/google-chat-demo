@@ -23,7 +23,7 @@ Research Creative Distribution Reviews  Offers   Leads     Email    Analytics
 
 ```bash
 pip install -e .
-export ANTHROPIC_API_KEY=sk-ant-...      # from platform.claude.com
+export MKT_ANTHROPIC_API_KEY=sk-ant-api03-...   # from platform.claude.com (ANTHROPIC_API_KEY also works locally)
 marketing init
 ```
 

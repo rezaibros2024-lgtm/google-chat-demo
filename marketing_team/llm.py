@@ -28,7 +28,7 @@ class AgentRefused(RuntimeError):
 
 class LLM:
     def __init__(self, client: anthropic.Anthropic | None = None, model: str | None = None):
-        self.client = client or anthropic.Anthropic()
+        self.client = client or anthropic.Anthropic(api_key=config.API_KEY)
         self.model = model or config.MODEL
 
     def structured(

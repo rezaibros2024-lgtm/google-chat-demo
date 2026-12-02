@@ -13,6 +13,10 @@ DATA_DIR = Path(os.getenv("MKT_DATA_DIR", Path.cwd() / "data"))
 # Your business brain: voice, offer, audience, rules... edit these markdown files.
 KNOWLEDGE_DIR = Path(os.getenv("MKT_KNOWLEDGE_DIR", PACKAGE_DIR / "knowledge"))
 
+# Claude API key. Claude Code cloud environments strip ANTHROPIC_API_KEY from sessions,
+# so the key can also be supplied as MKT_ANTHROPIC_API_KEY.
+API_KEY = os.getenv("MKT_ANTHROPIC_API_KEY") or os.getenv("ANTHROPIC_API_KEY") or None
+
 # Model used by every agent. Sonnet 5.5 by default (half the price of Opus 5.5).
 # Set MKT_MODEL=claude-opus-5-5 for the most polished writing, or claude-haiku-5-5 for the cheapest.
 MODEL = os.getenv("MKT_MODEL", "claude-sonnet-5-5")
