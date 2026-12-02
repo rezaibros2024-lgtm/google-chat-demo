@@ -19,7 +19,7 @@ T = TypeVar("T", bound=BaseModel)
 # Server-side refusal fallback: if a request is declined by a safety classifier,
 # the API re-runs it on a suitable fallback model inside the same call.
 FALLBACK_BETA = "server-side-fallback-2026-07-01"
-WEB_SEARCH_TOOL = {"type": "web_search_20260209", "name": "web_search", "max_uses": 5}
+WEB_SEARCH_TOOL = {"type": "web_search_20260209", "name": "web_search", "max_uses": 10}
 
 
 class AgentRefused(RuntimeError):
