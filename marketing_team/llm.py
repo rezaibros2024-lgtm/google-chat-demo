@@ -19,7 +19,11 @@ T = TypeVar("T", bound=BaseModel)
 # Server-side refusal fallback: if a request is declined by a safety classifier,
 # the API re-runs it on a suitable fallback model inside the same call.
 FALLBACK_BETA = "server-side-fallback-2026-07-01"
-WEB_SEARCH_TOOL = {"type": "web_search_20260209", "name": "web_search", "max_uses": 10}
+# Basic web search (results go straight into the model's context). The newer
+# web_search_20260209 variant searches from inside model-written code; in practice
+# that code mis-parsed results and re-ran queries, using up max_uses before the
+# brief could cite anything. A short daily brief doesn't need dynamic filtering.
+WEB_SEARCH_TOOL = {"type": "web_search_20250305", "name": "web_search", "max_uses": 10}
 
 
 class AgentRefused(RuntimeError):
